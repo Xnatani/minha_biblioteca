@@ -17,15 +17,18 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // Sem cache escondido do Firestore: o cache offline é o nosso, com origem explícita
-  FirebaseFirestore.instance.settings =
-      const Settings(persistenceEnabled: false);
-  runApp(MinhaBibliotecaApp(
-    session: SessionViewModel(AuthService()),
-    repositorio: LivrosRepository(
-      remoto: LivrosRemoteSource(),
-      local: LivrosLocalSource(),
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: false,
+  );
+  runApp(
+    MinhaBibliotecaApp(
+      session: SessionViewModel(AuthService()),
+      repositorio: LivrosRepository(
+        remoto: LivrosRemoteSource(),
+        local: LivrosLocalSource(),
+      ),
     ),
-  ));
+  );
 }
 
 class MinhaBibliotecaApp extends StatelessWidget {
@@ -48,10 +51,13 @@ class MinhaBibliotecaApp extends StatelessWidget {
         listenable: session,
         builder: (context, _) => switch (session.status) {
           SessaoStatus.verificando => const Scaffold(
-              body: Center(child: CircularProgressIndicator())),
+            body: Center(child: CircularProgressIndicator()),
+          ),
           SessaoStatus.deslogada => LoginPage(session: session),
-          SessaoStatus.autenticada =>
-            _HomeAutenticada(session: session, repositorio: repositorio),
+          SessaoStatus.autenticada => _HomeAutenticada(
+            session: session,
+            repositorio: repositorio,
+          ),
         },
       ),
     );
@@ -68,8 +74,10 @@ class _HomeAutenticada extends StatefulWidget {
 }
 
 class _HomeAutenticadaState extends State<_HomeAutenticada> {
-  late final ListaViewModel _vm =
-      ListaViewModel(widget.repositorio, widget.session.uid!);
+  late final ListaViewModel _vm = ListaViewModel(
+    widget.repositorio,
+    widget.session.uid!,
+  );
 
   @override
   void dispose() {

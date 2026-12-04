@@ -19,7 +19,7 @@ class ServicoFalha implements Exception {
 
 class OpenLibraryService {
   OpenLibraryService({http.Client? cliente})
-      : _cliente = cliente ?? http.Client();
+    : _cliente = cliente ?? http.Client();
 
   final http.Client _cliente;
 

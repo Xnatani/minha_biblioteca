@@ -35,7 +35,8 @@ class LivrosRepository {
         return ResultadoLista(cache.livros, Origem.cache, cache.salvoEm);
       }
       throw const RepositorioFalha(
-          'Não foi possível carregar seus livros. Verifique a conexão.');
+        'Não foi possível carregar seus livros. Verifique a conexão.',
+      );
     }
   }
 
@@ -52,7 +53,8 @@ class LivrosRepository {
       await acao();
     } on Exception {
       throw const RepositorioFalha(
-          'Não foi possível salvar. Verifique a conexão e tente novamente.');
+        'Não foi possível salvar. Verifique a conexão e tente novamente.',
+      );
     }
   }
 }

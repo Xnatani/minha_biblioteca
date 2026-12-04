@@ -5,8 +5,8 @@ import 'package:minha_biblioteca/services/livros_remote_source.dart';
 
 /// Repositório controlado pelos testes: nada de Firebase nem de rede.
 class RepositorioFalso implements LivrosRepository {
-  Future<ResultadoLista> Function() aoListar =
-      () async => const ResultadoLista([], Origem.servidor);
+  Future<ResultadoLista> Function() aoListar = () async =>
+      const ResultadoLista([], Origem.servidor);
 
   RepositorioFalha? falhaAoCriar;
   int chamadasListar = 0;

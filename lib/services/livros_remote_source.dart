@@ -4,7 +4,7 @@ import '../models/livro.dart';
 
 class LivrosRemoteSource {
   LivrosRemoteSource({FirebaseFirestore? db})
-      : _col = (db ?? FirebaseFirestore.instance).collection('livros');
+    : _col = (db ?? FirebaseFirestore.instance).collection('livros');
 
   final CollectionReference<Map<String, dynamic>> _col;
   static const _limite = Duration(seconds: 8);
@@ -25,6 +25,5 @@ class LivrosRemoteSource {
   Future<void> atualizar(Livro livro) =>
       _col.doc(livro.id).update(livro.toMap()).timeout(_limite);
 
-  Future<void> remover(String id) =>
-      _col.doc(id).delete().timeout(_limite);
+  Future<void> remover(String id) => _col.doc(id).delete().timeout(_limite);
 }

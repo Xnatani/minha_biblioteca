@@ -45,9 +45,8 @@ class _ListaPageState extends State<ListaPage> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => FormularioPage(
-          onSalvar: (livro) => _vm.salvar(livro, novo: true),
-        ),
+        builder: (_) =>
+            FormularioPage(onSalvar: (livro) => _vm.salvar(livro, novo: true)),
       ),
     );
   }
@@ -89,56 +88,56 @@ class _ListaPageState extends State<ListaPage> {
       body: ListenableBuilder(
         listenable: _vm,
         builder: (context, _) => switch (_vm.estado) {
-          Carregando() =>
-            const Center(child: CircularProgressIndicator()),
+          Carregando() => const Center(child: CircularProgressIndicator()),
           Vazio() => const EstadoVazio(
-              mensagem:
-                  'Nenhum livro cadastrado ainda.\nToque em + para adicionar.',
-            ),
+            mensagem:
+                'Nenhum livro cadastrado ainda.\nToque em + para adicionar.',
+          ),
           Erro(:final mensagem) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(mensagem, textAlign: TextAlign.center),
-                    const SizedBox(height: 16),
-                    FilledButton(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(mensagem, textAlign: TextAlign.center),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: _vm.carregar,
+                    child: const Text('Tentar novamente'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Sucesso(:final livros, :final origem, :final salvoEm) => Column(
+            children: [
+              if (origem == Origem.cache)
+                MaterialBanner(
+                  content: Text(
+                    'Sem conexão. Dados salvos às ${_hora(salvoEm)}.',
+                  ),
+                  leading: const Icon(Icons.cloud_off),
+                  actions: [
+                    TextButton(
                       onPressed: _vm.carregar,
-                      child: const Text('Tentar novamente'),
+                      child: const Text('Atualizar'),
                     ),
                   ],
                 ),
-              ),
-            ),
-          Sucesso(:final livros, :final origem, :final salvoEm) => Column(
-              children: [
-                if (origem == Origem.cache)
-                  MaterialBanner(
-                    content: Text(
-                        'Sem conexão. Dados salvos às ${_hora(salvoEm)}.'),
-                    leading: const Icon(Icons.cloud_off),
-                    actions: [
-                      TextButton(
-                        onPressed: _vm.carregar,
-                        child: const Text('Atualizar'),
-                      ),
-                    ],
-                  ),
-                Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: _vm.carregar,
-                    child: ListView.builder(
-                      itemCount: livros.length,
-                      itemBuilder: (context, i) => LivroCard(
-                        livro: livros[i],
-                        onTap: () => _abrirDetalhe(livros[i]),
-                      ),
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: _vm.carregar,
+                  child: ListView.builder(
+                    itemCount: livros.length,
+                    itemBuilder: (context, i) => LivroCard(
+                      livro: livros[i],
+                      onTap: () => _abrirDetalhe(livros[i]),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
         },
       ),
       floatingActionButton: FloatingActionButton(

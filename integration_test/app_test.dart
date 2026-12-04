@@ -37,8 +37,9 @@ Future<void> esperarSumir(
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('login, cria livro, reencontra, remove e faz logout',
-      (tester) async {
+  testWidgets('login, cria livro, reencontra, remove e faz logout', (
+    tester,
+  ) async {
     final titulo = 'E2E - revisar ${DateTime.now().millisecondsSinceEpoch}';
     final campoEmail = find.byKey(const Key('campo_email'));
     final botaoSair = find.byKey(const Key('botao_sair'));

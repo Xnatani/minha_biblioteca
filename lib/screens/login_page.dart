@@ -48,9 +48,10 @@ class _LoginPageState extends State<LoginPage> {
               ),
               if (s.erro != null) ...[
                 const SizedBox(height: 12),
-                Text(s.erro!,
-                    style: TextStyle(
-                        color: Theme.of(context).colorScheme.error)),
+                Text(
+                  s.erro!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
               ],
               const SizedBox(height: 20),
               if (s.ocupado)

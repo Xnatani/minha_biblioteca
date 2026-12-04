@@ -33,8 +33,7 @@ class ImagemService {
       await File(foto.path).copy(destino);
       return FotoResultado(ResultadoFoto.capturada, destino);
     } on PlatformException catch (e) {
-      if (e.code == 'camera_access_denied' ||
-          e.code == 'photo_access_denied') {
+      if (e.code == 'camera_access_denied' || e.code == 'photo_access_denied') {
         return const FotoResultado(ResultadoFoto.negada);
       }
       return const FotoResultado(ResultadoFoto.indisponivel);

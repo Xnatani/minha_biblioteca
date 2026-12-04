@@ -62,9 +62,8 @@ class _FormularioPageState extends State<FormularioPage> {
   }
 
   void _aviso(String mensagem) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(mensagem)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(mensagem)));
   }
 
   Future<void> _buscar() async {
@@ -126,8 +125,10 @@ class _FormularioPageState extends State<FormularioPage> {
       case ResultadoFoto.cancelada:
         break;
       case ResultadoFoto.negada:
-        _aviso('Sem permissão para usar a câmera. Você pode salvar o livro '
-            'sem foto ou liberar o acesso nas Configurações do aparelho.');
+        _aviso(
+          'Sem permissão para usar a câmera. Você pode salvar o livro '
+          'sem foto ou liberar o acesso nas Configurações do aparelho.',
+        );
       case ResultadoFoto.indisponivel:
         _aviso('Câmera indisponível. Você pode salvar o livro sem foto.');
     }
@@ -149,7 +150,8 @@ class _FormularioPageState extends State<FormularioPage> {
     }
 
     final livro = Livro(
-      id: widget.livroInicial?.id ??
+      id:
+          widget.livroInicial?.id ??
           DateTime.now().millisecondsSinceEpoch.toString(),
       titulo: _tituloController.text.trim(),
       autor: _autorController.text.trim(),
@@ -236,8 +238,10 @@ class _FormularioPageState extends State<FormularioPage> {
                 },
               ),
               const SizedBox(height: 16),
-              Text('Foto da capa (opcional)',
-                  style: Theme.of(context).textTheme.titleSmall),
+              Text(
+                'Foto da capa (opcional)',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
               const SizedBox(height: 8),
               if (_capaPath != null)
                 ClipRRect(
@@ -256,7 +260,9 @@ class _FormularioPageState extends State<FormularioPage> {
                     key: const Key('botao_foto'),
                     onPressed: _tirarFoto,
                     icon: const Icon(Icons.photo_camera),
-                    label: Text(_capaPath == null ? 'Tirar foto' : 'Trocar foto'),
+                    label: Text(
+                      _capaPath == null ? 'Tirar foto' : 'Trocar foto',
+                    ),
                   ),
                   const SizedBox(width: 8),
                   if (_capaPath != null)

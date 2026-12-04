@@ -35,21 +35,21 @@ class Livro {
 
   // Firestore: o id fica no documento, não nos campos
   Map<String, dynamic> toMap() => {
-        'titulo': titulo,
-        'autor': autor,
-        'situacao': situacao,
-        'ownerId': ownerId,
-        'capaPath': capaPath,
-      };
+    'titulo': titulo,
+    'autor': autor,
+    'situacao': situacao,
+    'ownerId': ownerId,
+    'capaPath': capaPath,
+  };
 
   factory Livro.fromMap(String id, Map<String, dynamic> map) => Livro(
-        id: id,
-        titulo: (map['titulo'] ?? '') as String,
-        autor: (map['autor'] ?? '') as String,
-        situacao: (map['situacao'] ?? '') as String,
-        ownerId: (map['ownerId'] ?? '') as String,
-        capaPath: map['capaPath'] as String?,
-      );
+    id: id,
+    titulo: (map['titulo'] ?? '') as String,
+    autor: (map['autor'] ?? '') as String,
+    situacao: (map['situacao'] ?? '') as String,
+    ownerId: (map['ownerId'] ?? '') as String,
+    capaPath: map['capaPath'] as String?,
+  );
 
   // Cache local: aqui o id vai junto no JSON
   Map<String, dynamic> toJson() => {'id': id, ...toMap()};

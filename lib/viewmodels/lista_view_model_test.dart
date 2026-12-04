@@ -55,8 +55,7 @@ void main() {
     expect(vm.estado, isA<Erro>());
     expect((vm.estado as Erro).mensagem, 'Sem rede');
 
-    repo.aoListar =
-        () async => const ResultadoLista([livroA], Origem.servidor);
+    repo.aoListar = () async => const ResultadoLista([livroA], Origem.servidor);
     await vm.carregar();
     expect(vm.estado, isA<Sucesso>());
     expect((vm.estado as Sucesso).livros, [livroA]);

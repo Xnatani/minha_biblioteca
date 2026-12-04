@@ -30,7 +30,7 @@ class Erro extends ListaEstado {
 
 class ListaViewModel extends ChangeNotifier {
   ListaViewModel(this._repo, this.uid, {ImagemService? imagens})
-      : _imagens = imagens ?? ImagemService();
+    : _imagens = imagens ?? ImagemService();
 
   final LivrosRepository _repo;
   final ImagemService _imagens;

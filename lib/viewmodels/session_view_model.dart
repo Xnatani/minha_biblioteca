@@ -10,9 +10,7 @@ class SessionViewModel extends ChangeNotifier {
   SessionViewModel(this._auth) {
     _sub = _auth.mudancas.listen((user) {
       uid = user?.uid;
-      status = user == null
-          ? SessaoStatus.deslogada
-          : SessaoStatus.autenticada;
+      status = user == null ? SessaoStatus.deslogada : SessaoStatus.autenticada;
       notifyListeners();
     });
   }

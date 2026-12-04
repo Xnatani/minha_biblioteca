@@ -15,13 +15,17 @@ class AuthService {
   Stream<User?> get mudancas => _auth.authStateChanges();
   User? get usuario => _auth.currentUser;
 
-  Future<void> entrar(String email, String senha) =>
-      _executar(() => _auth.signInWithEmailAndPassword(
-          email: email.trim(), password: senha));
+  Future<void> entrar(String email, String senha) => _executar(
+    () =>
+        _auth.signInWithEmailAndPassword(email: email.trim(), password: senha),
+  );
 
-  Future<void> cadastrar(String email, String senha) =>
-      _executar(() => _auth.createUserWithEmailAndPassword(
-          email: email.trim(), password: senha));
+  Future<void> cadastrar(String email, String senha) => _executar(
+    () => _auth.createUserWithEmailAndPassword(
+      email: email.trim(),
+      password: senha,
+    ),
+  );
 
   Future<void> sair() => _auth.signOut();
 
